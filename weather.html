@@ -22,7 +22,6 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
     #map { height: 400px; flex: none; }
 }
 </style>
-</style>
 </head>
 <body>
 
@@ -88,6 +87,30 @@ async function getWeather() {
         alert(error.message);
     }
 }
+// GPS Location
+
+function getGPSLocation() {
+    if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            getWeatherByCoordinates(lat, lon);
+        },
+        error => alert("GPS Error: " + error.message)
+    );
+}
+
+// Map Click
+
+map.on('click', e => {
+    getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
+});
 
 </script>
 </body>
